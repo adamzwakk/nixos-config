@@ -112,8 +112,8 @@ with lib;
             spawn-sh = "${noctaliaExe} msg panel-toggle launcher";
           };
           "Mod+E" = {
-            _props.hotkey-overlay-title = "Open Thunar";
-            spawn-sh = lib.getExe pkgs.thunar;
+            _props.hotkey-overlay-title = "Open Luciole";
+            spawn-sh = lib.getExe pkgs.luciole;
           };
           "Mod+Shift+L" = {
             _props.hotkey-overlay-title = "Lock Session";

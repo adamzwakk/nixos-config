@@ -10,6 +10,9 @@
 }:
 with lib;
 {
+  imports = [
+    ./luciole.nix
+  ];
   config = mkIf lv426.desktop.noctalia.enable {
 
     programs.noctalia = {

@@ -52,6 +52,8 @@
     # };
   };
 
+  services.gvfs.enable = true;
+
   networking.hostName = "ZwakkTower";
   home-manager.users.adam = import "${flake-inputs.self}/modules/home-config/hosts/ZwakkTower.nix";
 

@@ -24,14 +24,13 @@ with lib;
       libnotify
       pwvucontrol
       udiskie
-      thunar
       xwayland-satellite # xwayland support
     ];
 
-    xdg.portal = {
-      enable = true;
-      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-    };
+    # xdg.portal = {
+    #   enable = true;
+    #   extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    # };
 
     environment.etc."greetd/environments".text = lib.mkAfter ''
       ${config.programs.niri.package}/bin/niri-session'';

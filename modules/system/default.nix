@@ -186,19 +186,20 @@ with lib;
       bc
 
       htop
-      nvtopPackages.amd    # GPU Top for AMD
+      nvtop                # GPU Top
       fastfetch            # System stats fetching
       sysstat
-      lm_sensors # for `sensors` command
+      lm_sensors           # for `sensors` command
       ethtool
-      pciutils # lspci
-      usbutils # lsusb
+      pciutils             # lspci
+      usbutils             # lsusb
 
       ## Dev stuff
-      gnumake
-      gcc
-      glibc     
-      glibcInfo # glibc manpages (thank you https://sourcery.zone/articles/2025/03/c-man-pages-in-nixos/)
+      ### I dont need these system wide maybe
+      # gnumake
+      # gcc
+      # glibc     
+      # glibcInfo # glibc manpages (thank you https://sourcery.zone/articles/2025/03/c-man-pages-in-nixos/)
       man-pages
       just
     ];

@@ -72,7 +72,7 @@ with lib;
 {
   imports = [
     ../../services/hypridle.nix
-    ../launchers/rofi.nix
+    ../_launchers/rofi.nix
   ];
 
   config = mkIf lv426.desktop.hyprland.enable {
