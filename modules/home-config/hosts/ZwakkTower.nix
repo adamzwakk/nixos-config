@@ -77,6 +77,8 @@ in{
       mode = "3440x1440@164";
       scale = 1.0;
       position = [ 0 0 ];
+      vrr = "fullscreen";
+      hdr = "auto";
     };
   };
 
