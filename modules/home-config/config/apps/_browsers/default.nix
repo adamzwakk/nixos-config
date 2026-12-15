@@ -5,8 +5,9 @@
 
 {
   imports = [
-    ./firefox
     ./chrome
+    ./firefox
+    ./ladybird
     ./tor-browser
   ];
 }

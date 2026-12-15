@@ -105,9 +105,9 @@ in
 
     shellAliases = {
       # Helpful aliases
-      nr = "nh os switch -a --update ${config.home.homeDirectory}/pj/nixos-config"; ## Rebuild NixOS Config
-      ni = "nh os switch -a ${config.home.homeDirectory}/pj/nixos-config"; ## Install NixOS Config without updating flake
-      nt = "nh os test -a ${config.home.homeDirectory}/pj/nixos-config"; ## Test NixOS Config without updating flake
+      nr = "nh os switch -a --update ${config.home.homeDirectory}/pj/nixos-config --accept-flake-config"; ## Rebuild NixOS Config
+      ni = "nh os switch -a ${config.home.homeDirectory}/pj/nixos-config --accept-flake-config"; ## Install NixOS Config without updating flake
+      nt = "nh os test -a ${config.home.homeDirectory}/pj/nixos-config --accept-flake-config"; ## Test NixOS Config without updating flake
 
       rbwin = "systemctl reboot --boot-loader-entry=auto-windows"; ## Reboot into Windows
 

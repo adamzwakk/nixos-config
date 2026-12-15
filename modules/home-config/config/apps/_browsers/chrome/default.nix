@@ -19,6 +19,7 @@ with lib;
     programs = {
       chromium = {
         enable = true;
+        package = pkgs.ungoogled-chromium;
         extensions = [
           # {id = "";}  // extension id, query from chrome web store
         ];

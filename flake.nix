@@ -1,12 +1,13 @@
 {
-    # nixConfig = {
-    #   extra-substituters = [
-    #     "https://niri.cachix.org"
-    #   ];
-    #   extra-trusted-public-keys = [
-    #     "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
-    #   ];
-    # };
+    nixConfig = {
+      extra-substituters = [
+        "https://noctalia.cachix.org"
+      ];
+      
+      extra-trusted-public-keys = [ 
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" 
+      ];
+    };
 
     inputs = {
         stable.url = "github:nixos/nixpkgs/release-25.11";
@@ -76,8 +77,8 @@
         # swww.url = "github:LGFae/swww";
         spotify-player.url = "github:aome510/spotify-player";
 
-        # noctalia.url = "github:noctalia-dev/noctalia";
-        luciole.url = "github:noctalia-dev/luciole";
+        noctalia.url = "github:noctalia-dev/noctalia/cachix";
+        luciole.url = "github:noctalia-dev/luciole/cachix";
 
         vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
         nixarr = {

@@ -20,8 +20,9 @@ in{
       audacity.enable = true;
       bitwarden.enable = true;
       browsers = {
-        chrome.enable = false;
+        chrome.enable = true;
         firefox.enable = true;
+        ladybird.enable = true;
         tor.enable = true;
       };
       discord.enable = true;
