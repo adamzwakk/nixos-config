@@ -12,6 +12,9 @@ with lib;
     flake-inputs.sops-nix.nixosModules.sops
     flake-inputs.stylix.nixosModules.stylix
 
+    flake-inputs.noctalia.nixosModules.default
+    flake-inputs.umbriel.nixosModules.default
+
     ./desktop
     ./services
     ./_bundles/audio.nix
@@ -23,7 +26,7 @@ with lib;
     package = pkgs.nixVersions.latest;
 
     gc = {
-      options = "--delete-older-than 30d";
+      options = "--delete-older-than 14d";
       dates = "daily";
       automatic = true;
     };

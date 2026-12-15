@@ -45,14 +45,17 @@ in
   };
 
   wayland.windowManager.niri.settings.layout.default-column-width = { proportion = 0.7; };
+  programs = {
+    noctalia.settings.wallpaper.directory = "${flake-inputs.self}/_wallpapers/ultrawide_3x2/";
 
-  programs.waybar.style = lib.optionalString config.programs.waybar.enable ''
-    * {
-        font-family: '0xProto Nerd Font';
-        font-size: 12px;
-        min-height: 0;
-      }
-  '';
+    waybar.style = lib.optionalString config.programs.waybar.enable ''
+      * {
+          font-family: '0xProto Nerd Font';
+          font-size: 12px;
+          min-height: 0;
+        }
+    '';
+  };
 
   home.stateVersion = "26.11";
 }

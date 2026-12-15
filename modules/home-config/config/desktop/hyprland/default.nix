@@ -93,20 +93,6 @@ with lib;
         kdePackages.kate  # Text Editor (overkill?)
         kdePackages.ark   # Archive Manager
       ];
-
-      pointerCursor = {
-        enable = true;
-        gtk.enable = true;
-        hyprcursor.enable = true;
-        package = pkgs.bibata-cursors;
-        name = "Bibata-Modern-Classic";
-        size = 20;
-      };
-
-      file.".local/bin/mpv/open-url.sh" = {
-        source = "${flake-inputs.self}/scripts/mpv/open-url.sh";
-        executable = true;
-      };
     };
 
     ## sorta basing off https://github.com/dc-tec/nixos-config/blob/main/modules/graphical/desktop/hyprland/default.nix

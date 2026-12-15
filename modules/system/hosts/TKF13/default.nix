@@ -17,6 +17,7 @@
   lv426 = {
     
     desktop = {
+      enable = true;
       niri.enable = true;
       noctalia.enable = true;
     };

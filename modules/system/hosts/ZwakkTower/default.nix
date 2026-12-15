@@ -24,8 +24,9 @@
   lv426 = {
     
     desktop = {
+      enable = true;
       #hyprland.enable = true;
-      niri.enable = true;
+      #niri.enable = true;
       noctalia.enable = true;
     };
     services = {
@@ -34,7 +35,7 @@
 
       greetd = {
         enable = true;
-        default = "niri-session";
+        default = "start-umbriel";
       };
 
       docker.enable = true;

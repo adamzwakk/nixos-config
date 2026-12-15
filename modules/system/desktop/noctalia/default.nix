@@ -16,9 +16,18 @@ with lib;
 
   config = mkIf config.lv426.desktop.noctalia.enable {
 
-    environment.systemPackages = with pkgs; [
-      noctalia
-    ];
+    programs = {
+      noctalia = {
+        enable = true;
+
+        # Enables NetworkManager, Bluetooth, UPower, and a power profile service.
+        recommendedServices.enable = true;
+      };
+      umbriel.enable = true;
+    };
+
+    environment.etc."greetd/environments".text = lib.mkAfter ''
+      ${config.programs.umbriel.package}/bin/start-umbriel'';
 
     xdg.portal = {
       enable = true;
@@ -28,9 +37,6 @@ with lib;
       ];
       config.common = {
         default = [ "gtk" ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
-      };
-      config.niri = { ## Niri needs to be explicitly set since it doesnt use common for reasons
         "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
       };
     };

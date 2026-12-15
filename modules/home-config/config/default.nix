@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  lv426,
   flake-inputs,
   ...
 }:
@@ -15,7 +16,8 @@ in
     flake-inputs.sops-nix.homeManagerModules.sops
     flake-inputs.stylix.homeModules.stylix
     flake-inputs.luciole.homeModules.default
-    #flake-inputs.nixvim.homeModules.nixvim
+
+    flake-inputs.umbriel.homeModules.default
 
     ./desktop
     ./apps
@@ -84,38 +86,62 @@ in
 
   services.ssh-agent.enable = true;
 
-  home = {
-    sessionVariables = {
-      # clean up ~
-      LESSHISTFILE = cache + "/less/history";
-      LESSKEY = c + "/less/lesskey";
-      WINEPREFIX = d + "/wine";
+  home = lib.mkMerge [{
+      sessionVariables = {
+        # clean up ~
+        LESSHISTFILE = cache + "/less/history";
+        LESSKEY = c + "/less/lesskey";
+        WINEPREFIX = d + "/wine";
 
-      # set default applications
-      EDITOR = "nano";
-      BROWSER = "firefox";
-      TERMINAL = "alacritty";
+        # set default applications
+        EDITOR = "nano";
+        BROWSER = "firefox";
+        TERMINAL = "alacritty";
 
-      # enable scrolling in git diff
-      DELTA_PAGER = "less -R";
+        # enable scrolling in git diff
+        DELTA_PAGER = "less -R";
 
-      # MANPAGER = "sh -c 'col -bx | bat -l man -p'";
-      MANPAGER = "less";
-    };
+        # MANPAGER = "sh -c 'col -bx | bat -l man -p'";
+        MANPAGER = "less";
+      };
 
-    shellAliases = {
-      # Helpful aliases
-      nr = "nh os switch -a --update ${config.home.homeDirectory}/pj/nixos-config"; ## Rebuild NixOS Config
-      ni = "nh os switch -a ${config.home.homeDirectory}/pj/nixos-config"; ## Install NixOS Config without updating flake
-      nt = "nh os test -a ${config.home.homeDirectory}/pj/nixos-config"; ## Test NixOS Config without updating flake
+      shellAliases = {
+        # Helpful aliases
+        nr = "nh os switch -a --update ${config.home.homeDirectory}/pj/nixos-config"; ## Rebuild NixOS Config
+        ni = "nh os switch -a ${config.home.homeDirectory}/pj/nixos-config"; ## Install NixOS Config without updating flake
+        nt = "nh os test -a ${config.home.homeDirectory}/pj/nixos-config"; ## Test NixOS Config without updating flake
 
-      rbwin = "systemctl reboot --boot-loader-entry=auto-windows"; ## Reboot into Windows
+        # Replacemments
+        top = "htop";
 
-      # Replacemments
-      top = "htop";
+        # Common arguments
+        ll = "ls -l";
+      };
+    }
 
-      # Common arguments
-      ll = "ls -l";
-    };
-  }; 
+    ## Stuff you'd only need if NOT a CLI/TUI only system
+    (lib.mkIf lv426.desktop.enable {
+      shellAliases.rbwin = "systemctl reboot --boot-loader-entry=auto-windows"; ## Reboot into Windows
+
+      pointerCursor = {
+        enable = true;
+        gtk.enable = true;
+        package = lib.mkDefault pkgs.bibata-cursors;
+        name = "Bibata-Modern-Classic";
+        size = 20;
+      };
+
+      file.".local/bin/mpv/open-url.sh" = {
+        source = "${flake-inputs.self}/scripts/mpv/open-url.sh";
+        executable = true;
+      };
+
+      ## TODO: Find a reason not to have these?
+      packages = with pkgs; [     
+        pwvucontrol       # Volume Control  
+        kdePackages.kate  # Text Editor (overkill?)
+        kdePackages.ark   # Archive Manager
+      ];
+    })
+  ]; 
 }

@@ -44,24 +44,6 @@ with lib;
         SDL_VIDEODRIVER = "wayland";
         XDG_SESSION_TYPE = "wayland";
       };
-
-      packages = with pkgs; [       
-        kdePackages.kate  # Text Editor (overkill?)
-        kdePackages.ark   # Archive Manager
-      ];
-
-      pointerCursor = {
-        enable = true;
-        gtk.enable = true;
-        package = lib.mkDefault pkgs.bibata-cursors;
-        name = "Bibata-Modern-Classic";
-        size = 20;
-      };
-
-      file.".local/bin/mpv/open-url.sh" = {
-        source = "${flake-inputs.self}/scripts/mpv/open-url.sh";
-        executable = true;
-      };
     };
 
     wayland.windowManager.niri = {

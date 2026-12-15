@@ -70,10 +70,18 @@ in{
     _args = [ "DP-2" ];
     mode = "3440x1440";
   };
+  
+  programs = {
+    noctalia.settings.wallpaper.directory = "${flake-inputs.self}/_wallpapers/ultrawide_21x9/";
+    umbriel.settings.output."DP-2" = {
+      mode = "3440x1440@164";
+      scale = 1.0;
+      position = [ 0 0 ];
+    };
+  };
 
   stylix = {
     enable = true;
-    # image = wallpaper;
   };
 
   sops = {

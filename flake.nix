@@ -69,6 +69,7 @@
 
         noctalia.url = "github:noctalia-dev/noctalia/cachix";
         luciole.url = "github:noctalia-dev/luciole/cachix";
+        umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
         vpn-confinement.url = "github:Maroka-chan/VPN-Confinement";
         nixarr = {

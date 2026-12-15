@@ -22,7 +22,6 @@ with lib;
 
     environment.systemPackages = with pkgs; [
       libnotify
-      pwvucontrol
       udiskie
       xwayland-satellite # xwayland support
     ];
