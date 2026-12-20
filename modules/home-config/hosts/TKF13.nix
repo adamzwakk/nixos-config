@@ -47,6 +47,10 @@ in
   wayland.windowManager.niri.settings.layout.default-column-width = { proportion = 0.7; };
   programs = {
     noctalia.settings.wallpaper.directory = "${flake-inputs.self}/_wallpapers/ultrawide_3x2/";
+    umbriel.settings.output."eDP-1" = {
+      mode = "2880x1920@120";
+      scale = 1.5;
+    };
 
     waybar.style = lib.optionalString config.programs.waybar.enable ''
       * {

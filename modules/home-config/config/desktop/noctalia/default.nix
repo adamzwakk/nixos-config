@@ -27,7 +27,7 @@ let
     "com.saivert.pwvucontrol"
   ];
   startupPrograms = [
-    "noctaclia"
+    "noctalia"
   ]
   ++ lib.optionals nmEnabled [ ## Only include nm applet if we're actually using networkmanager
     "${pkgs.networkmanagerapplet}/bin/nm-applet --indicator"
