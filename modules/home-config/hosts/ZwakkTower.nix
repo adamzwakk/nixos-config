@@ -59,16 +59,18 @@ in{
   '';
 
   # https://wiki.hyprland.org/Configuring/Monitors/
-  wayland.windowManager.hyprland.settings.monitor = [{
-    output = "";
-    mode = "highrr";
-    position = "auto";
-    scale = 1;
-  }];
+  wayland.windowManager = {
+    hyprland.settings.monitor = [{
+      output = "";
+      mode = "highrr";
+      position = "auto";
+      scale = 1;
+    }];
 
-  wayland.windowManager.niri.settings.output = {
+    niri.settings.output = {
     _args = [ "DP-2" ];
-    mode = "3440x1440";
+      mode = "3440x1440";
+    };
   };
   
   programs = {
