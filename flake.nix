@@ -86,7 +86,7 @@
       };
     in {
       nixosConfigurations = {
-        TKF13 = nixpkgs.lib.nixosSystem {
+        TKF13 = nixpkgs.lib.nixosSystem { ## Framework Laptop
           system = "x86_64-linux";
           modules = [
             disko.nixosModules.disko
@@ -97,11 +97,22 @@
           specialArgs.flake-inputs = inputs;
         };
 
-        ZwakkTower = nixpkgs.lib.nixosSystem {
+        ZwakkTower = nixpkgs.lib.nixosSystem { ## Main Tower
           system = "x86_64-linux";
           modules = [
             ./modules/system
             ./modules/system/hosts/ZwakkTower
+          ];
+
+          specialArgs.flake-inputs = inputs;
+        };
+
+        Enzo = nixpkgs.lib.nixosSystem { ## AI Box
+          system = "x86_64-linux";
+          modules = [
+            # disko.nixosModules.disko
+            ./modules/system
+            ./modules/system/hosts/Enzo
           ];
 
           specialArgs.flake-inputs = inputs;

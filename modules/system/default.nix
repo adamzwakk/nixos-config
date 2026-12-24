@@ -41,9 +41,13 @@ with lib;
       warn-dirty = false;
       log-lines = 50;
 
-      extra-substituters = [ "https://noctalia.cachix.org" ];
+      extra-substituters = [ 
+        "https://noctalia.cachix.org"
+        "https://cache.nixos-cuda.org"
+      ];
       extra-trusted-public-keys = [
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
       ];
     };
     # TODO: flake-utils-plus

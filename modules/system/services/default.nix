@@ -13,6 +13,9 @@
     ./docker.nix
     ./hyprlock.nix
 
+    ./ollama.nix
+    ./openssh.nix
+
     ./usenet.nix
     ./transmission.nix
   ];
