@@ -32,6 +32,9 @@ with lib;
   
       host = "0.0.0.0";
       openFirewall = true;
+
+      user = "ollama";
+      group = "ollama";
     };
 
     services.open-webui = {

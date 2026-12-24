@@ -58,4 +58,7 @@
       };
     };
   };
+
+  services.ollama.modelsDir = "/models";
+  systemd.tmpfiles.rules = [ "d /models 0750 ollama ollama -" ];
 }
