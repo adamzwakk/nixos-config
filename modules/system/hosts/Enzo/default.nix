@@ -23,6 +23,10 @@
     };
   };
 
+  users.users.adam.openssh.authorizedKeys.keyFiles = [
+    ${flake-inputs.self}/keys/id_zwakktower.pub
+  ];
+
   networking.hostName = "Enzo";
   home-manager.users.adam = import "${flake-inputs.self}/modules/home-config/hosts/Enzo.nix";
   virtualisation.docker.storageDriver = lib.mkForce null;

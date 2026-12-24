@@ -2,9 +2,9 @@
 
 Start by doing the initial flake with
 
-`sudo nixos-rebuild switch --flake .#{your hostname here}` (ZwakkTower, TKF13)
+`sudo nixos-rebuild switch --flake .#{your hostname here}` (ZwakkTower, TKF13, Enzo)
 
-then from then on you can just run `nr` to update the system config
+then from then on you can just run `nr` to update the system config and updating flake.lock file, and `ni` to just install the currently cached flake.
 
 OR
 
@@ -14,21 +14,24 @@ From the Live CD, just run `sudo nixos-install --root /mnt --flake .#your-hostna
 
 ## Structure
 
-Sort of stole ideas from TLATER's config (sorry not sorry):
+(Made with `tree`)
 ```
-├── home-config
-│   ├── config                 --- Home specific Configs
-│   └── hosts                  --- Host Specific Config
-├── nixos-config
-│   ├── apps                   --- Applications that need system level (Steam mostly)
-│   ├── default.nix
-│   ├── desktop                --- Configs for WM/DE/Greeters/etc
-│   └── hosts                  --- Host Specific/Hardware Config
-├── packages
-│   ├── epson-v600-plugin      --- Plugin/drivers for V600 Scanner
-│   ├── sm64coopdx             --- Co-Op SM64
-│   ├── sm64ex                 --- SM64 PC Port
-│   └── vuescan                --- Vuescan
+├── keys                --- public keys
+├── modules
+│   ├── home-config     --- home-manager
+│   ├── packages        --- my own packages
+│   └── system          --- system packages
+├── _obsolete           --- old config stuff I didn't want to immediately delete yet
+│   └── modules
+├── overlays            --- custom overlays
+├── scripts             --- bash scripts as helpers or to be imported later
+│   ├── decomps
+│   ├── hypridle
+│   └── mpv
+├── secrets             --- all secrets
+└── _wallpapers         --- saved wallpapers for any desktop
+    ├── 3x2
+    └── ultrawide_21x9
 ```
 
 ## Networking notes
@@ -39,29 +42,20 @@ You can include just `iwd` or `networkmanager` and `iwd` together. I'm okay with
 
 To add a new key to the existing sops-setup, add or copy a user one to `.config/sops/age/keys.txt` and add the new system one `ssh-keygen -A && sudo cat /etc/ssh/ssh_host_ed25519_key.pub | ssh-to-age` to the `.sops.yaml` file and then run `sops --config .sops.yaml updatekeys secrets/secrets.yaml`
 
-## Available Dev Shells
-
-Access different shells by adding a `.envrc` file to a project and specifying the shell you want, for example: `use flake ~/pj/nixos-config/flake.nix#rust` and then `direnv allow` for the directory to use it.
-
-```
-Rust    #rust
-```
-
 ## Cheat Sheets
 
 ### Nix
 ```
-nr      update system config
+ni      install flake as is
+nr      update system config and flake
+rbwin   boot into windows partition (assuming you have one)
 ```
 
-### spotify_player
+### Keyboard Shortcuts
 ```
-a           Actions on current track
-g           Global Shortcuts
-g+b         Browse/Homepage
-n           Next Track
-p           Previous Track
-Ctrl-s      ToggleShuffle
+Mod+Shift+M     Open URL from clipboard with MPV
+Mod+Shift+S     Start Screengrab to clipboard
+Mod+P           Pin window to all workspaces
 ```
 
 ## Inspiration/credit
@@ -74,9 +68,4 @@ Ctrl-s      ToggleShuffle
 - https://github.com/dc-tec/nixos-config/
 - https://github.com/khaneliman/khanelinix
 - https://0xda.de/blog/2024/07/framework-and-nixos-sops-nix-secrets-management/
-
-https://www.reddit.com/r/NixOS/comments/1igd1ep/suggestions_for_opinionated_configs/
-
-## Dockers I should try and replicate somehow but they work anyway more or less
-
-- https://github.com/YanWenKun/ComfyUI-Docker/tree/main/rocm
+- https://www.reddit.com/r/NixOS/comments/1igd1ep/suggestions_for_opinionated_configs/
