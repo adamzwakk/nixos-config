@@ -27,11 +27,14 @@
     "${flake-inputs.self}/keys/id_zwakktower.pub"
   ];
 
-  services.ollama.loadModels = [
-    "gpt-oss:20b"
-    # "gemma4:12b-it-qat"
-    # "qwen3:14b"
-  ];
+  services.ollama = {
+    environmentVariables.OLLAMA_CONTEXT_LENGTH = "65536";
+    loadModels = [
+      "gpt-oss:20b"
+      # "gemma4:12b-it-qat"
+      # "qwen3:14b"
+    ];
+  };
 
   networking.hostName = "Enzo";
   home-manager.users.adam = import "${flake-inputs.self}/modules/home-config/hosts/Enzo.nix";

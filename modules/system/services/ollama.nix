@@ -20,8 +20,6 @@ with lib;
       package = pkgs.ollama-cuda;
   
       environmentVariables = {
-        # OLLAMA_CONTEXT_LENGTH = "8192"; # 8GB
-        OLLAMA_CONTEXT_LENGTH = "65536"; # 16GB
         OLLAMA_KEEP_ALIVE = "30m"; # how long a model stays in VRAM when idle
       };
   
