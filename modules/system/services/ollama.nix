@@ -19,11 +19,6 @@ with lib;
       enable = true;
       package = pkgs.ollama-cuda;
   
-      loadModels = [
-        # "qwen3.5:9b" # 8GB
-        # "gpt-oss:20b" # 16GB
-      ];
-  
       environmentVariables = {
         # OLLAMA_CONTEXT_LENGTH = "8192"; # 8GB
         OLLAMA_CONTEXT_LENGTH = "65536"; # 16GB
