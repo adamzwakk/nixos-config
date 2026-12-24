@@ -5,6 +5,7 @@ keys:
   - hosts:
     - &ZwakkTower age1eg76zcp35leluz5e7vmnyaym32tdn7ltkmsfnkz8h3tsutqdmdls3qvvpg
     - &TKF13 age18vklf42nqc86nvnsl64dfrgzf5ayzy70k485egnl86qfzqppf32s7tghaj
+    - &Enzo age1v72z3zcgf2dqn7kw5df58dpswkvf5cas9u2ucxtk64m88r09dcyqay73ge
 creation_rules:
   - path_regex: secrets/secrets.yaml$
     key_groups:
@@ -13,3 +14,4 @@ creation_rules:
       - *adamz
       - *ZwakkTower
       - *TKF13
+      - *Enzo
