@@ -24,7 +24,7 @@
   };
 
   users.users.adam.openssh.authorizedKeys.keyFiles = [
-    ${flake-inputs.self}/keys/id_zwakktower.pub
+    "${flake-inputs.self}/keys/id_zwakktower.pub"
   ];
 
   networking.hostName = "Enzo";
