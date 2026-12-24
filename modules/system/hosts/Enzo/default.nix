@@ -7,8 +7,8 @@
 }:
 {
   imports = [
-    # ./hardware-configuration.nix
-    # ./disko-config.nix
+    ./hardware-configuration.nix
+    ./disko-config.nix
     ../../_bundles/never-sleep.nix
     ../../_bundles/nvidia.nix
     
