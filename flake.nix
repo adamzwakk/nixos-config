@@ -110,7 +110,7 @@
         Enzo = nixpkgs.lib.nixosSystem { ## AI Box
           system = "x86_64-linux";
           modules = [
-            # disko.nixosModules.disko
+            disko.nixosModules.disko
             ./modules/system
             ./modules/system/hosts/Enzo
           ];
