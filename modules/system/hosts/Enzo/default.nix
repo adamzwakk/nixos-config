@@ -17,6 +17,7 @@
 
   lv426 = {
     services = {
+      comfyui.enable = true;
       docker.enable = true;
       ollama.enable = true;
       openssh.enable = true;
@@ -25,10 +26,6 @@
 
   users.users.adam.openssh.authorizedKeys.keyFiles = [
     "${flake-inputs.self}/keys/id_zwakktower.pub"
-  ];
-
-  environment.systemPackages = with pkgs; [
-    comfy-ui-cuda
   ];
 
   services.ollama = {

@@ -14,6 +14,7 @@
     ./hyprlock.nix
 
     ./ollama.nix
+    ./comfyui.nix
     ./openssh.nix
 
     ./usenet.nix
