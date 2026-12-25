@@ -27,6 +27,10 @@
     "${flake-inputs.self}/keys/id_zwakktower.pub"
   ];
 
+  environment.systemPackages = with pkgs; [
+    comfy-ui-cuda
+  ];
+
   services.ollama = {
     environmentVariables.OLLAMA_CONTEXT_LENGTH = "65536";
     loadModels = [

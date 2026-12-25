@@ -76,9 +76,11 @@
           url = "github:nix-media-server/nixarr";
           inputs.vpnconfinement.follows = "vpn-confinement";
         };
+
+        comfyui-nix.url = "github:utensils/comfyui-nix";
     };
 
-    outputs = { self, nixpkgs, sops-nix, nixos-hardware, disko, ... }@inputs: let
+    outputs = { self, nixpkgs, sops-nix, nixos-hardware, disko, comfyui-nix, ... }@inputs: let
       system = "x86_64-linux";
       pkgs = import nixpkgs { 
         inherit system;
@@ -113,6 +115,7 @@
             disko.nixosModules.disko
             ./modules/system
             ./modules/system/hosts/Enzo
+            { nixpkgs.overlays = [ comfyui-nix.overlays.default ]; }
           ];
 
           specialArgs.flake-inputs = inputs;
