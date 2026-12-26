@@ -14,5 +14,5 @@ with lib;
     nvidiaPersistenced = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
-  environment.systemPackages = [ pkgs.nvtopPackages.nvidia ];
+  environment.systemPackages = [ pkgs.nvtop ];
 }
