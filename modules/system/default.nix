@@ -200,6 +200,7 @@ with lib;
       fzf                  # Fuzzy Finder
       jq                   # Better JSON parsing
       bc
+      tmux
 
       htop
       nvtop                # GPU Top

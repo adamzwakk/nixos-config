@@ -24,6 +24,8 @@
     };
   };
 
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
   users.users.adam.openssh.authorizedKeys.keyFiles = [
     "${flake-inputs.self}/keys/id_zwakktower.pub"
   ];
