@@ -24,14 +24,31 @@
     };
   };
 
-  boot.kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
+  boot = {
+    kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
+    kernel.sysctl = {
+      "vm.max_map_count" = 1048576;
+      "vm.swappiness" = 10;
+    };
+  };
+  zramSwap = {
+    enable = true;
+    memoryPercent = 10;             # small safety net, not a crutch
+  };
+  powerManagement.cpuFreqGovernor = "performance";
 
   users.users.adam.openssh.authorizedKeys.keyFiles = [
     "${flake-inputs.self}/keys/id_zwakktower.pub"
   ];
 
   services.ollama = {
-    environmentVariables.OLLAMA_CONTEXT_LENGTH = "65536";
+    environmentVariables = {
+      OLLAMA_CONTEXT_LENGTH = "65536";
+      OLLAMA_FLASH_ATTENTION = "1";          # big speedup, lower VRAM use
+      OLLAMA_KV_CACHE_TYPE = "q8_0";         # halves KV cache VRAM vs f16
+      OLLAMA_MAX_LOADED_MODELS = "1";         # or 2 if models are small enough
+      OLLAMA_NUM_PARALLEL = "2";               # parallel request slots
+    };
     loadModels = [
       "gpt-oss:20b"
       # "gemma4:12b-it-qat"

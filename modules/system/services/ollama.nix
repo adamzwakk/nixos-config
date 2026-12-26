@@ -20,7 +20,7 @@ with lib;
       package = pkgs.ollama-cuda;
   
       environmentVariables = {
-        OLLAMA_KEEP_ALIVE = "30m"; # how long a model stays in VRAM when idle
+        OLLAMA_KEEP_ALIVE = "60m"; # how long a model stays in VRAM when idle
       };
   
       host = "0.0.0.0";
