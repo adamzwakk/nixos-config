@@ -113,9 +113,9 @@
           system = "x86_64-linux";
           modules = [
             disko.nixosModules.disko
+            comfyui-nix.nixosModules.default
             ./modules/system
             ./modules/system/hosts/Enzo
-            { nixpkgs.overlays = [ comfyui-nix.overlays.default ]; }
           ];
 
           specialArgs.flake-inputs = inputs;

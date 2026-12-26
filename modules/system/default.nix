@@ -44,10 +44,12 @@ with lib;
       extra-substituters = [ 
         "https://noctalia.cachix.org"
         "https://cache.nixos-cuda.org"
+        "https://comfyui.cachix.org"
       ];
       extra-trusted-public-keys = [
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+        "comfyui.cachix.org-1:33mf9VzoIjzVbp0zwj+fT51HG0y31ZTK3nzYZAX0rec="
       ];
     };
     # TODO: flake-utils-plus
@@ -243,6 +245,11 @@ with lib;
     set tabstospaces
     set tabsize 4
   '';
+
+  programs.git = {
+    enable = true;
+    lfs.enable = true;
+  };
 
   system.stateVersion = "25.11";
 }
