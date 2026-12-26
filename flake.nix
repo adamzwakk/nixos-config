@@ -40,32 +40,16 @@
         };
 
         # An easier way to config nvim
-        # nixvim = {
-        #     url = "github:nix-community/nixvim";
-        #     inputs.nixpkgs.follows = "nixpkgs";
-        # };
         nvf = {
           url = "github:NotAShelf/nvf";
           inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        # Helpful rust bundles
-        # rust-overlay = {
-        #     url = "github:oxalica/rust-overlay";
-        #     inputs.nixpkgs.follows = "nixpkgs";
-        # };
-
         # Secure Boot
         lanzaboote = {
           url = "github:nix-community/lanzaboote/v1.1.0";
-
-          # Optional but recommended to limit the size of your system closure.
           inputs.nixpkgs.follows = "nixpkgs";
-          # inputs.rust-overlay.follows = "rust-overlay"; # because of https://github.com/nix-community/lanzaboote/issues/485
         };
-
-        # swww.url = "github:LGFae/swww";
-        spotify-player.url = "github:aome510/spotify-player";
 
         noctalia.url = "github:noctalia-dev/noctalia/cachix";
         luciole.url = "github:noctalia-dev/luciole/cachix";
@@ -80,7 +64,7 @@
         comfyui-nix.url = "github:utensils/comfyui-nix";
     };
 
-    outputs = { self, nixpkgs, sops-nix, nixos-hardware, disko, comfyui-nix, ... }@inputs: let
+    outputs = { self, nixpkgs, sops-nix, nixos-hardware, disko, comfyui-nix ... }@inputs: let
       system = "x86_64-linux";
       pkgs = import nixpkgs { 
         inherit system;
@@ -89,7 +73,7 @@
     in {
       nixosConfigurations = {
         TKF13 = nixpkgs.lib.nixosSystem { ## Framework Laptop
-          system = "x86_64-linux";
+          inherit system;
           modules = [
             disko.nixosModules.disko
             ./modules/system
@@ -100,7 +84,7 @@
         };
 
         ZwakkTower = nixpkgs.lib.nixosSystem { ## Main Tower
-          system = "x86_64-linux";
+          inherit system;
           modules = [
             ./modules/system
             ./modules/system/hosts/ZwakkTower
@@ -110,7 +94,7 @@
         };
 
         Enzo = nixpkgs.lib.nixosSystem { ## AI Box
-          system = "x86_64-linux";
+          inherit system;
           modules = [
             disko.nixosModules.disko
             comfyui-nix.nixosModules.default
@@ -127,33 +111,21 @@
         directory = ./modules/packages;
       };
 
-      devShells.x86_64-linux.default =
-        let
-          inherit (sops-nix.packages.x86_64-linux) sops-init-gpg-key sops-import-keys-hook ;
-          inherit (nixpkgs.legacyPackages.x86_64-linux) nushell nvfetcher age sops ssh-to-age;
-        in
-        nixpkgs.legacyPackages.x86_64-linux.mkShell {
-          packages = [
-            nushell
-            nvfetcher
-            sops-init-gpg-key
-            age
-            sops
-            ssh-to-age
+      devShells.${system}.default =
+        pkgs.mkShell {
+          # Packages that you can run from the shell
+          packages = with pkgs; [
+            nh             # Nix Helper
+            age            # age encryption tools
+            sops           # SOPS
+            ssh-to-age     # ssh‑to‑age helper
           ];
 
-          nativeBuildInputs = [ sops-import-keys-hook ];
+          # Tools that are only needed at build time
+          nativeBuildInputs = with inputs.sops-nix.packages.${system}; [
+            sops-init-gpg-key
+            sops-import-keys-hook
+          ];
         };
-      
-      # devShells.x86_64-linux.rust =
-      #   nixpkgs.legacyPackages.x86_64-linux.mkShell {
-      #     packages = with pkgs; [
-      #       (rust-bin.stable.latest.default.override {
-      #         extensions = ["rust-src"];
-      #       })
-      #       rustup 
-      #       gcc
-      #     ];
-      #   };
     };
 }
