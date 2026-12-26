@@ -28,7 +28,7 @@
     kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
     kernel.sysctl = {
       "vm.max_map_count" = 1048576;
-      "vm.swappiness" = 10;
+      "vm.swappiness" = lib.mkForce 10;
     };
   };
   zramSwap = {
