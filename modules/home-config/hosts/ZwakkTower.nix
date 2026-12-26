@@ -22,7 +22,7 @@ in{
       browsers = {
         chrome.enable = true;
         firefox.enable = true;
-        ladybird.enable = true;
+        # ladybird.enable = true;
         tor.enable = true;
       };
       discord.enable = true;

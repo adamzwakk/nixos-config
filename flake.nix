@@ -64,7 +64,7 @@
         comfyui-nix.url = "github:utensils/comfyui-nix";
     };
 
-    outputs = { self, nixpkgs, sops-nix, nixos-hardware, disko, comfyui-nix ... }@inputs: let
+    outputs = { self, nixpkgs, sops-nix, nixos-hardware, disko, comfyui-nix, ... }@inputs: let
       system = "x86_64-linux";
       pkgs = import nixpkgs { 
         inherit system;
@@ -75,7 +75,6 @@
         TKF13 = nixpkgs.lib.nixosSystem { ## Framework Laptop
           inherit system;
           modules = [
-            disko.nixosModules.disko
             ./modules/system
             ./modules/system/hosts/TKF13
           ];
@@ -96,8 +95,6 @@
         Enzo = nixpkgs.lib.nixosSystem { ## AI Box
           inherit system;
           modules = [
-            disko.nixosModules.disko
-            comfyui-nix.nixosModules.default
             ./modules/system
             ./modules/system/hosts/Enzo
           ];
