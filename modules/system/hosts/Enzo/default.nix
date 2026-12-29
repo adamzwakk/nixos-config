@@ -51,8 +51,7 @@
     };
     loadModels = [
       "gpt-oss:20b"
-      # "gemma4:12b-it-qat"
-      # "qwen3:14b"
+      "qwen4:35b-a3b"
     ];
   };
 
