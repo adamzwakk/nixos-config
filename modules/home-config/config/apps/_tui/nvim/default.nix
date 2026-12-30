@@ -64,6 +64,7 @@ in
             filetree.nvimTree.enable = true;
             terminal.toggleterm.enable = true;
             telescope.enable = true;
+            tabline.nvimBufferline.enable = true;
         };
     };
   };
