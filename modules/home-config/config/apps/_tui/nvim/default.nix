@@ -1,9 +1,5 @@
 {
-  options,
-  config,
   lib,
-  pkgs,
-  namespace,
   flake-inputs,
   ...
 }:
@@ -30,6 +26,26 @@ in
 
     settings = {
         vim = {
+            keymaps = [
+              {
+                key = "<C-\\>";
+                mode = "n";
+                silent = true;
+                action = "<cmd>ToggleTerm<CR>";
+              }
+              {
+                key = "<C-\\>";
+                mode = "t";
+                silent = true;
+                action = "<C-\\><C-n>";
+              }
+              {   
+                key = "<leader>d";   
+                mode = "n";
+                silent = true;
+                action = "<cmd>lua vim.diagnostic.open_float()<CR>"; 
+              }
+            ];
 
             options = {
                 shiftwidth = 4;
@@ -41,8 +57,13 @@ in
             vimAlias = true;
 
             languages = {
-                enableTreesitter = true;
+              enableTreesitter = true;
+              markdown.enable = true;
             };
+
+            filetree.nvimTree.enable = true;
+            terminal.toggleterm.enable = true;
+            telescope.enable = true;
         };
     };
   };
