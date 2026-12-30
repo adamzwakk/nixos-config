@@ -4,12 +4,20 @@
   lib,
   pkgs,
   namespace,
-  flake-inputs,
   ...
 }:
+with lib;
 {
-  home.packages = with pkgs; [
-    flake-inputs.spotify-player.defaultPackage.x86_64-linux
-    #flake-inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.spotify-player.default
-  ];
+  options.lv426.apps.spotify.enable = mkOption {
+    type = types.bool;
+    default = false;
+    description = "Whether to enable spotify";
+  };
+
+  config = mkIf config.lv426.apps.spotify.enable {
+
+    home.packages = with pkgs; [
+      spotify-player
+    ];
+  };
 }

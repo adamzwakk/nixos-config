@@ -11,6 +11,7 @@ in
 {
   imports = [
     ../config
+    ../config/_bundles/programming
     ../config/_bundles/wayland_tiling
   ];
 

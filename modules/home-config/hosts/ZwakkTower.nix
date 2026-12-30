@@ -4,6 +4,7 @@ let
 in{
   imports = [
     ../config
+    ../config/_bundles/programming
     ../config/_bundles/wayland_tiling
     ../config/gaming/doom
     # ../config/gaming/heroic
@@ -33,6 +34,7 @@ in{
       obsidian.enable = true;
       qbittorrent.enable = true;
       rss.enable = true;
+      spotify.enable = true;
       vscode.enable = true;
     };
 

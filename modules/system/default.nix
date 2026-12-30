@@ -183,7 +183,7 @@ with lib;
   networking = {
     firewall.enable = true;
 
-    hosts."0.0.0.0" = ["apresolve.spotify.com"];
+    #hosts."0.0.0.0" = ["apresolve.spotify.com"];
   };
 
   environment = {

@@ -136,11 +136,8 @@ in
         executable = true;
       };
 
-      ## TODO: Find a reason not to have these?
       packages = with pkgs; [     
         pwvucontrol       # Volume Control  
-        kdePackages.kate  # Text Editor (overkill?)
-        kdePackages.ark   # Archive Manager
       ];
     })
   ]; 

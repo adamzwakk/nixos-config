@@ -7,7 +7,7 @@
     ./bat
     #./eza
     ./yazi
-    # ./spotify_player
+    ./spotify_player
     ./nvim
     ./yt-dlp
   ];
