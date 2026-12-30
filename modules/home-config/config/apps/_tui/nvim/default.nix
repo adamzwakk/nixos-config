@@ -45,6 +45,12 @@ in
                 silent = true;
                 action = "<cmd>lua vim.diagnostic.open_float()<CR>"; 
               }
+              {
+                key = "<leader>c";
+                mode = "n";
+                silent = true;
+                action = "<cmd>bp | bd #<CR>"; 
+              }
             ];
 
             options = {
