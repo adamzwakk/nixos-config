@@ -37,7 +37,7 @@ with lib;
       trusted-users = ["adam"];
       sandbox = "relaxed";
       auto-optimise-store = true;
-      allowed-users = ["adam" "music"];             # My god it took me hours to realize you need the user here for home manager to work
+      allowed-users = ["adam" "music" "tara"];             # My god it took me hours to realize you need the user here for home manager to work
       experimental-features = ["nix-command" "flakes"];
       http-connections = 50;
       warn-dirty = false;
@@ -203,7 +203,7 @@ with lib;
       tmux
 
       htop
-      nvtop                # GPU Top
+      #nvtop                # GPU Top
       fastfetch            # System stats fetching
       sysstat
       lm_sensors           # for `sensors` command

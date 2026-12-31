@@ -10,6 +10,7 @@
     ./hardware-configuration.nix
     ./disko-config.nix
 
+    ../../services/networking/networkmanager.nix
     ../../services/networking/iwd.nix
     ../../../home-config/hosts/Roo ## Home Manager stuff
   ];
@@ -33,8 +34,6 @@
       "video"
       "kvm"
       "media"
-    ] 
-    ++ lib.optionals config.networking.networkmanager.enable [
       "networkmanager"
     ];
   };

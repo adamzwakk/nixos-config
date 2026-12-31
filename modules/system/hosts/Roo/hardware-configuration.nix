@@ -1,4 +1,4 @@
-{ config, lib, pkgs, modulesPath, ... }:
+{ flake-inputs, config, lib, pkgs, modulesPath, ... }:
 
 {
   imports = [ 
