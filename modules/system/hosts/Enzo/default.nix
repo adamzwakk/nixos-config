@@ -13,6 +13,7 @@
     ../../_bundles/nvidia.nix
     
     ../../services/networking/networkmanager.nix
+    ../../../home-config/hosts/Enzo ## Home Manager stuff
   ];
 
   lv426 = {

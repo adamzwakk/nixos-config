@@ -12,6 +12,7 @@
     ../../apps/steam.nix
 
     ../../services/networking/iwd.nix
+    ../../../home-config/hosts/TKF13 ## Home Manager stuff
   ];
 
   lv426 = {
@@ -24,7 +25,7 @@
     services = {
       greetd = {
         enable = true;
-        default = "niri-session";
+        default = "start-umbriel";
       };
 
       docker.enable = true;
@@ -45,7 +46,6 @@
   services.gvfs.enable = true;
 
   networking.hostName = "TKF13";
-  home-manager.users.adam = import "${flake-inputs.self}/modules/home-config/hosts/TKF13.nix";
   virtualisation.docker.storageDriver = lib.mkForce null;
 
   time.timeZone = lib.mkForce null;

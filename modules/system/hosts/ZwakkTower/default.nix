@@ -19,6 +19,8 @@
     ../../services/networking/networkmanager.nix
     ../../services/networking/work-vpn.nix
     # ../../services/networking/avahi.nix
+
+    ../../../home-config/hosts/ZwakkTower ## Home Manager stuff
   ];
 
   lv426 = {
@@ -56,7 +58,6 @@
   services.gvfs.enable = true;
 
   networking.hostName = "ZwakkTower";
-  home-manager.users.adam = import "${flake-inputs.self}/modules/home-config/hosts/ZwakkTower.nix";
 
   fileSystems = 
     let 
