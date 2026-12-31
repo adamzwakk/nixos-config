@@ -31,6 +31,17 @@
           vscode.enable = true;
         };
 
+        gaming = {
+          doom.enable = true;
+          emulation.enable = true;
+          quake.enable = true;
+        };
+
+        bundles = {
+          programming.enable = true;
+          wayland_tiling.enable = true;
+        };
+
         services = {
           syncthing.enable = true;
           wlsunset.enable = true;

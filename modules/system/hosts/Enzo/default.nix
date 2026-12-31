@@ -57,6 +57,5 @@
   };
 
   networking.hostName = "Enzo";
-  home-manager.users.adam = import "${flake-inputs.self}/modules/home-config/hosts/Enzo.nix";
   virtualisation.docker.storageDriver = lib.mkForce null;
 }
