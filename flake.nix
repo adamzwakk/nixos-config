@@ -1,6 +1,6 @@
 {
     inputs = {
-        stable.url = "github:nixos/nixpkgs/release-25.11";
+        stable.url = "github:nixos/nixpkgs/release-26.11";
         nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
         nixos-hardware.url = "github:nixos/nixos-hardware";
@@ -64,7 +64,7 @@
         comfyui-nix.url = "github:utensils/comfyui-nix";
     };
 
-    outputs = { self, nixpkgs, sops-nix, nixos-hardware, disko, comfyui-nix, ... }@inputs: let
+    outputs = { self, nixpkgs, stable, sops-nix, nixos-hardware, disko, comfyui-nix, ... }@inputs: let
       system = "x86_64-linux";
       pkgs = import nixpkgs { 
         inherit system;
@@ -102,7 +102,7 @@
           specialArgs.flake-inputs = inputs;
         };
 
-        Roo = nixpkgs.lib.nixosSystem { ## Tara Laptop
+        Roo = stable.lib.nixosSystem { ## Tara Laptop
           inherit system;
           modules = [
             ./modules/system
