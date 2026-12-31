@@ -17,7 +17,13 @@
       };
     };
     users.tara = {config, ...}: {
-      ## stuff here
+      lv426 = {
+        apps = {
+          browsers.firefox.enable = true;
+          gimp.enable = true;
+          mpv.enable = true;
+        };
+      };
     };
   };
 }

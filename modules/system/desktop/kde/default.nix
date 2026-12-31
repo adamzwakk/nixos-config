@@ -16,6 +16,7 @@ with lib;
   config = mkIf config.lv426.desktop.kde.enable {
     services = {
       desktopManager.plasma6.enable = true;
+      displayManager.plasma-login-manager.enable = true;
     };
 
     # security.pam.services.sddm.enableKwallet = true; ## For keyring hopefully? if no kde maybe I should use GNOME one tho

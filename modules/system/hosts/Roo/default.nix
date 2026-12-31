@@ -2,6 +2,7 @@
   pkgs,
   lib,
   flake-inputs,
+  config,
   ...
 }:
 {
@@ -18,7 +19,6 @@
       enable = true;
       kde.enable = true;
     };
-    services.sddm.enable = true;
     system = {
       audio.enable = true;
       #secure_boot.enable = true;
