@@ -7,7 +7,7 @@
 }:
 {
   imports = [
-    ../config
+    ../../config
   ];
 
   home-manager = {
