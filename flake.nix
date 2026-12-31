@@ -101,6 +101,16 @@
 
           specialArgs.flake-inputs = inputs;
         };
+
+        Roo = nixpkgs.lib.nixosSystem { ## Tara Laptop
+          inherit system;
+          modules = [
+            ./modules/system
+            ./modules/system/hosts/Roo
+          ];
+
+          specialArgs.flake-inputs = inputs;
+        };
       };
 
       packages.${system} = pkgs.lib.packagesFromDirectoryRecursive {
