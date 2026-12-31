@@ -2,8 +2,8 @@
 
 {
   imports = [ 
-    common-cpu-intel
-    common-gpu-intel
+    flake-inputs.nixos-hardware.nixosModules.common-cpu-intel
+    flake-inputs.nixos-hardware.nixosModules.common-gpu-intel
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
