@@ -84,21 +84,24 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    systemd.services.basalt = {
-      description = "Basalt inference engine";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network.target" ];
-      serviceConfig = {
-        Type = "simple";
-        ExecStart = lib.escapeShellArgs (
-          [ (lib.getExe cfg.package) "--model" (toString cfg.model) "--serve" ] ++ args
-        );
-        Restart = "on-failure";
-        RestartSec = 3;
-        StateDirectory = "basalt";
-        WorkingDirectory = "/var/lib/basalt";
-        KillMode = "mixed";
-      };
-    };
+    environment.systemPackages = with pkgs; [
+      basalt-llm
+    ];
+    # systemd.services.basalt = {
+    #   description = "Basalt inference engine";
+    #   wantedBy = [ "multi-user.target" ];
+    #   after = [ "network.target" ];
+    #   serviceConfig = {
+    #     Type = "simple";
+    #     ExecStart = lib.escapeShellArgs (
+    #       [ (lib.getExe cfg.package) "--model" (toString cfg.model) "--serve" ] ++ args
+    #     );
+    #     Restart = "on-failure";
+    #     RestartSec = 3;
+    #     StateDirectory = "basalt";
+    #     WorkingDirectory = "/var/lib/basalt";
+    #     KillMode = "mixed";
+    #   };
+    # };
   };
 }
