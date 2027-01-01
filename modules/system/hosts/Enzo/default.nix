@@ -23,11 +23,7 @@
         comfyui.enable = true;
         ollama.enable = true;
         openwebui.enable = true;
-        basalt = {
-          enable = true;
-          model = "/models/qwen4-35b-a3b.basalt";
-          context = 32768;
-        };
+        basalt.enable = true;
       };
       openssh.enable = true;
     };
