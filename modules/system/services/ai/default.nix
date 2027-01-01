@@ -8,6 +8,7 @@
 with lib;
 {
   imports = [
+    ./basalt.nix
     ./ollama.nix
     ./comfyui.nix
     ./openwebui.nix
