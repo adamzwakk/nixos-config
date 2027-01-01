@@ -23,11 +23,18 @@
           vscode.enable = true;
         };
 
+        bundles = {
+          programming.enable = true;
+          wayland_tiling.enable = true;
+        };
+
         services = {
           syncthing.enable = true;
           wlsunset.enable = true;
         };
       };
+
+      stylix.enable = true;
     };
   };
 }

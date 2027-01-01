@@ -13,8 +13,7 @@
     ./docker.nix
     ./hyprlock.nix
 
-    ./ollama.nix
-    ./comfyui.nix
+    ./ai
     ./openssh.nix
 
     ./usenet.nix

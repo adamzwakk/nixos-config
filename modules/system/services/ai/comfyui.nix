@@ -8,13 +8,13 @@
 }:
 with lib;
 {
-  options.lv426.services.comfyui.enable = mkOption {
+  options.lv426.services.ai.comfyui.enable = mkOption {
     type = types.bool;
     default = false;
     description = "Whether to enable comfyui";
   };
 
-  config = mkIf config.lv426.services.comfyui.enable {
+  config = mkIf config.lv426.services.ai.comfyui.enable {
     services.comfyui = {
       enable = true;
       dataDir = "/home/comfyui/comfyui-data";

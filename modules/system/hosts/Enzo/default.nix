@@ -18,9 +18,11 @@
 
   lv426 = {
     services = {
-      comfyui.enable = true;
-      docker.enable = true;
-      ollama.enable = true;
+      ai = {
+        comfyui.enable = true;
+        ollama.enable = true;
+        openwebui.enable = true;
+      };
       openssh.enable = true;
     };
   };

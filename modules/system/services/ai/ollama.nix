@@ -8,13 +8,13 @@
 }:
 with lib;
 {
-  options.lv426.services.ollama.enable = mkOption {
+  options.lv426.services.ai.ollama.enable = mkOption {
     type = types.bool;
     default = false;
     description = "Whether to enable ollama";
   };
 
-  config = mkIf config.lv426.services.ollama.enable {
+  config = mkIf config.lv426.services.ai.ollama.enable {
     services.ollama = {
       enable = true;
       package = pkgs.ollama-cuda;
@@ -30,17 +30,6 @@ with lib;
       group = "ollama";
     };
 
-    services.open-webui = {
-      enable = true;
-      host = "0.0.0.0";
-      port = 8080;
-      openFirewall = true;
-      environment = {
-        OLLAMA_BASE_URL = "http://127.0.0.1:11434";
-        ANONYMIZED_TELEMETRY = "False";
-        DO_NOT_TRACK = "True";
-        SCARF_NO_ANALYTICS = "True";
-      };
-    };
+    services.open-webui.environment.OLLAMA_BASE_URL = "http://127.0.0.1:11434";
   };
 }
