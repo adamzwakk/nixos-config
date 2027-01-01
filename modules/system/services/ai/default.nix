@@ -26,7 +26,6 @@ with lib;
     environment.systemPackages = with pkgs; [
       huggingface-cli
     ];
-
-  }
+  };
 
 }
