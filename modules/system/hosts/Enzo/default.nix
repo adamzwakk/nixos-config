@@ -19,6 +19,7 @@
   lv426 = {
     services = {
       ai = {
+        enable = true;
         comfyui.enable = true;
         ollama.enable = true;
         openwebui.enable = true;
