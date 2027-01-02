@@ -19,7 +19,6 @@
     
     desktop = {
       enable = true;
-      niri.enable = true;
       noctalia.enable = true;
     };
     services = {

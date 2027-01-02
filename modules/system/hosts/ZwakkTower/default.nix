@@ -27,8 +27,6 @@
     
     desktop = {
       enable = true;
-      #hyprland.enable = true;
-      #niri.enable = true;
       noctalia.enable = true;
     };
     services = {
