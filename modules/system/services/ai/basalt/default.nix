@@ -26,6 +26,7 @@ in
       group = "basalt";
       home = "/var/lib/basalt";
       createHome = false;  # StateDirectory handles it
+      extraGroups = [ "models" ];
     };
     users.groups.basalt = { };
 
