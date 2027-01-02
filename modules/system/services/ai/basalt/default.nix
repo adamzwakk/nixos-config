@@ -27,7 +27,7 @@ in
       serviceConfig = {
         Type = "simple";
         ExecStart = lib.escapeShellArgs (
-          [ (lib.getExe cfg.package) " serve --config ${configFile}
+          [ (lib.getExe cfg.package) " serve --config ${configFile}" ]
         );
         Restart = "on-failure";
         RestartSec = 3;
