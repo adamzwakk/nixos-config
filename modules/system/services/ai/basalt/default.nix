@@ -20,21 +20,21 @@ in
     environment.systemPackages = with pkgs; [
       basalt-llm
     ];
-    # systemd.services.basalt = {
-    #   description = "Basalt inference engine";
-    #   wantedBy = [ "multi-user.target" ];
-    #   after = [ "network.target" ];
-    #   serviceConfig = {
-    #     Type = "simple";
-    #     ExecStart = lib.escapeShellArgs (
-    #       [ (lib.getExe cfg.package) " server --config ${configFile}
-    #     );
-    #     Restart = "on-failure";
-    #     RestartSec = 3;
-    #     StateDirectory = "basalt";
-    #     WorkingDirectory = "/var/lib/basalt";
-    #     KillMode = "mixed";
-    #   };
-    # };
+    systemd.services.basalt = {
+      description = "Basalt inference engine";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "network.target" ];
+      serviceConfig = {
+        Type = "simple";
+        ExecStart = lib.escapeShellArgs (
+          [ (lib.getExe cfg.package) " serve --config ${configFile}
+        );
+        Restart = "on-failure";
+        RestartSec = 3;
+        StateDirectory = "basalt";
+        WorkingDirectory = "/var/lib/basalt";
+        KillMode = "mixed";
+      };
+    };
   };
 }

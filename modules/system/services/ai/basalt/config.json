@@ -1,9 +1,15 @@
 {
   "version": 2,
-  "models": [{ "model": "/models/Qwen4-35B-A3B-NVFP4.basalt", "alias": "qwen4", "gpu": 0, "kv": "int8", "max-context": 8192 }],
+  "models": [{ 
+    "model": "/home/adam/Qwen4-35B-A3B-NVFP4.basalt",
+    "alias": "qwen4",
+    "gpu": 0,
+    "kv": "int8",
+    "max-context": 65536,
+    "idle-sleep": 1800
+  }],
   "server": { 
-    "server":"0.0.0.0", 
-    "port": 8081,
-    "api-key":"f9eb376fbf93bf67gn339e7gh"
+    "host":"0.0.0.0", 
+    "port": 8081
   }
 }
