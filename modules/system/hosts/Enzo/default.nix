@@ -62,12 +62,10 @@
 
   services.ollama.modelsDir = "/models/ollama";
   systemd.tmpfiles.rules = [ 
+    "d /models 0755 root models -"
     "d /models/ollama 0750 ollama ollama -" 
     "d /models/basalt 0755 root models -"
   ];
-  systemd.tmpfiles.settings."10-models".d = {
-    "/models" = { u = "root"; g = "models"; mode = "0755"; };
-  };
 
   networking.hostName = "Enzo";
   virtualisation.docker.storageDriver = lib.mkForce null;
